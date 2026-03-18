@@ -1,0 +1,5 @@
+{
+  "name": "Interactive OS Algorithm Visualizer",
+  "description": "A comprehensive system for analyzing and visualizing CPU scheduling, memory management, and disk scheduling algorithms.",
+  "requestFramePermissions": []
+}
