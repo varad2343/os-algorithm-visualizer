@@ -1,4 +1,4 @@
-import { DiskResult } from '../types/os';
+import type { DiskResult } from '../types/os';
 
 export const calculateDiskFCFS = (requests: number[], head: number): DiskResult => {
   const sequence = [head, ...requests];

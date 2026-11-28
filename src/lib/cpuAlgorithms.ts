@@ -1,4 +1,4 @@
-import { Process, CPUMetrics, GanttItem } from '../types/os';
+import type { Process, CPUMetrics, GanttItem } from '../types/os';
 
 export const calculateFCFS = (processes: Process[]): CPUMetrics => {
   const sorted = [...processes].sort((a, b) => a.arrivalTime - b.arrivalTime);
@@ -104,15 +104,19 @@ export const calculateRoundRobin = (processes: Process[], quantum: number): CPUM
   let completedCount = 0;
   let totalWait = 0;
   let totalTurnaround = 0;
-  let visited = new Array(n).fill(false);
+  const visited = new Array(n).fill(false);
 
-  // Initial processes
-  arrivalSorted.forEach((p, i) => {
-    if (p.arrivalTime <= currentTime) {
-      queue.push(processes.indexOf(p));
-      visited[processes.indexOf(p)] = true;
-    }
-  });
+  // Queue everything that has arrived, earliest arrival first
+  const admit = () => {
+    arrivalSorted.forEach(proc => {
+      const i = processes.indexOf(proc);
+      if (proc.arrivalTime <= currentTime && !visited[i]) {
+        queue.push(i);
+        visited[i] = true;
+      }
+    });
+  };
+  admit();
 
   while (completedCount < n) {
     if (queue.length > 0) {
@@ -130,13 +134,8 @@ export const calculateRoundRobin = (processes: Process[], quantum: number): CPUM
       currentTime += executeTime;
       remainingBurst[idx] -= executeTime;
 
-      // Add newly arrived processes
-      processes.forEach((proc, i) => {
-        if (proc.arrivalTime <= currentTime && !visited[i] && i !== idx) {
-          queue.push(i);
-          visited[i] = true;
-        }
-      });
+      // Processes that arrived during this slice go ahead of the preempted one
+      admit();
 
       if (remainingBurst[idx] > 0) {
         queue.push(idx);
@@ -149,12 +148,7 @@ export const calculateRoundRobin = (processes: Process[], quantum: number): CPUM
       }
     } else {
       currentTime++;
-      processes.forEach((proc, i) => {
-        if (proc.arrivalTime <= currentTime && !visited[i]) {
-          queue.push(i);
-          visited[i] = true;
-        }
-      });
+      admit();
     }
   }
 

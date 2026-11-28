@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# OS Algorithm Visualizer
 
-# Run and deploy your AI Studio app
+An interactive web app for learning operating-system algorithms. Enter processes, page references or disk requests and compare how each algorithm handles them.
 
-This contains everything you need to run your app locally.
+## Modules
+| Module | Algorithms | View |
+|---|---|---|
+| CPU scheduling | FCFS, SJF, SRTF, Round Robin | Gantt chart, waiting and turnaround times |
+| Memory management | Page replacement: FIFO, LRU, Optimal | Frame grid with hits and faults |
+| Disk scheduling | FCFS, SSTF, SCAN | Seek map and total head movement |
 
-View your app in AI Studio: https://ai.studio/apps/b35d3fb3-039b-4013-8f82-d636c66d8eac
+The algorithms in `src/lib/` are checked against textbook examples. The live monitor page shows sample data, not readings from your computer.
 
-## Run Locally
+## Tech stack
+React 19, TypeScript, Vite, Tailwind CSS, D3, Recharts
 
-**Prerequisites:**  Node.js
+## Run locally
+Needs Node.js 24.
+```bash
+npm install
+npm run dev
+npm test
+```
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+**Author:** Varad Bhoir, ENTC

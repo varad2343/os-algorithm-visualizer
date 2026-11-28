@@ -1,4 +1,4 @@
-import { PageReplacementResult } from '../types/os';
+import type { PageReplacementResult } from '../types/os';
 
 export const calculateFIFO = (pages: number[], capacity: number): PageReplacementResult => {
   const frames: (string | null)[][] = [];
